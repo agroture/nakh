@@ -2,27 +2,26 @@
 
 Welcome to the **Nakh Front-end** project! This repository contains the
 front-end code for Nakh, a modern and scalable chat application designed for
-real-time communication, conversations management, and seamless user
-experience.
+real-time communication, conversations management, and seamless user experience.
 
 ## Table of Contents
 
-* Introduction
-* Technologies Used
-* Installation
-* Usage
-* Scripts
-* Project Structure
-* Per-Route Structure (App Router)
-* Localization
-* Contributing
-* License
+- Introduction
+- Technologies Used
+- Installation
+- Usage
+- Scripts
+- Project Structure
+- Per-Route Structure (App Router)
+- Localization
+- Contributing
+- License
 
 ## Introduction
 
 Nakh is a real-time chat platform that provides a clean, fast, and responsive
-interface for messaging, conversations, contacts, and user presence.
-The front-end is designed with scalability, maintainability, and developer
+interface for messaging, conversations, contacts, and user presence. The
+front-end is designed with scalability, maintainability, and developer
 experience in mind, making it suitable for both small teams and large-scale
 applications.
 
@@ -70,17 +69,13 @@ The app will be available at `http://localhost:3000` (or your specified port).
 
 ## Scripts
 
-* Start Development Server
-  `bun run dev [port]`
+- Start Development Server `bun run dev [port]`
 
-* Build for Production
-  `bun run build`
+- Build for Production `bun run build`
 
-* Check Code Formatting
-  `bun run format:check`
+- Check Code Formatting `bun run format:check`
 
-* Fix Code Formatting
-  `bun run format:fix`
+- Fix Code Formatting `bun run format:fix`
 
 ## Project Structure
 
@@ -153,12 +148,12 @@ Each route inside `src/app` follows a modular, feature-oriented structure.
 
 Notes:
 
-* All folders inside `modules` are optional.
-* `components` must contain a barrel file and a main view component named after
+- All folders inside `modules` are optional.
+- `components` must contain a barrel file and a main view component named after
   the route.
-* `generics` holds route-only types, schemas, and constants.
-* `services` handles API, WebSocket, or real-time communication logic.
-* Each route should include a `README.md` describing its structure and behavior.
+- `generics` holds route-only types, schemas, and constants.
+- `services` handles API, WebSocket, or real-time communication logic.
+- Each route should include a `README.md` describing its structure and behavior.
 
 ## Localization
 
@@ -167,12 +162,11 @@ the `/messages` directory.
 
 ### How It Works
 
-* Language files:
+- Language files:
+  - `en.json`
+  - `fa.json`
 
-  * `en.json`
-  * `fa.json`
-
-* Each route has its own top-level key.
+- Each route has its own top-level key.
 
 Example for the `chat` route:
 
@@ -210,9 +204,9 @@ Example for the `chat` route:
 
 Best Practices:
 
-* Always update all language files together.
-* Keep `navbar` and `main` sections consistent.
-* Use descriptive and stable keys.
+- Always update all language files together.
+- Keep `navbar` and `main` sections consistent.
+- Use descriptive and stable keys.
 
 ## Contributing
 
@@ -222,34 +216,31 @@ Contributions are welcome and appreciated.
 
 We use **Conventional Commits**:
 
-* `feat`: New features
-* `fix`: Bug fixes
-* `patch`: Minor fixes
-* `style`: Formatting or styling changes
-* `refactor`: Code restructuring
-* `cleanup`: Remove unused code
-* `perf`: Performance improvements
-* `dependency`: Dependency updates
-* `release`: Release tagging
-* `build`: Build or config changes
-* `chore`: Maintenance tasks
+- `feat`: New features
+- `fix`: Bug fixes
+- `patch`: Minor fixes
+- `style`: Formatting or styling changes
+- `refactor`: Code restructuring
+- `cleanup`: Remove unused code
+- `perf`: Performance improvements
+- `dependency`: Dependency updates
+- `release`: Release tagging
+- `build`: Build or config changes
+- `chore`: Maintenance tasks
 
 ### To Contribute
 
 1. Fork the repository.
-2. Create your branch:
-   `git checkout -b feature/YourFeature`
-3. Commit your changes.
-   Formatting and linting are handled automatically by **Husky**.
-4. Push your branch:
-   `git push origin feature/YourFeature`
+2. Create your branch: `git checkout -b feature/YourFeature`
+3. Commit your changes. Formatting and linting are handled automatically by
+   **Husky**.
+4. Push your branch: `git push origin feature/YourFeature`
 5. Open a pull request.
 
 ## Pre-commit Hooks
 
 This project uses **Husky** to automatically run formatting and linting on each
-commit.
-Manual formatting or linting is not required.
+commit. Manual formatting or linting is not required.
 
 ## License
 
@@ -259,7 +250,6 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 If you want, I can also:
 
-* tighten language further (more technical, less marketing),
-* adapt it for **real-time (WebSocket) emphasis**,
-* or align it with a **monorepo / backend README** for Nakh.
-
+- tighten language further (more technical, less marketing),
+- adapt it for **real-time (WebSocket) emphasis**,
+- or align it with a **monorepo / backend README** for Nakh.
