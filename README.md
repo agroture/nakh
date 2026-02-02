@@ -1,27 +1,30 @@
-# Agroture Panel Front-end
+# Nakh Front-end
 
-Welcome to the Agroture Panel Front-end project! This repository contains the
-front-end code for the Agroture panel, a modern and professional dashboard
-application designed to manage agricultural operations and monitor real-time
-data efficiently.
+Welcome to the **Nakh Front-end** project! This repository contains the
+front-end code for Nakh, a modern and scalable chat application designed for
+real-time communication, conversations management, and seamless user
+experience.
 
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Technologies Used](#technologies-used)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Scripts](#scripts)
-- [Project Structure](#project-structure)
-- [Per-Route Structure (App Router)](#per-route-structure-app-router)
-- [Contributing](#contributing)
+* Introduction
+* Technologies Used
+* Installation
+* Usage
+* Scripts
+* Project Structure
+* Per-Route Structure (App Router)
+* Localization
+* Contributing
+* License
 
 ## Introduction
 
-The Agroture Panel Front-end provides a user-friendly and responsive interface
-for managing agricultural tasks, monitoring crop performance, weather
-conditions, equipment usage, and more. It is designed for farmers and
-agricultural businesses.
+Nakh is a real-time chat platform that provides a clean, fast, and responsive
+interface for messaging, conversations, contacts, and user presence.
+The front-end is designed with scalability, maintainability, and developer
+experience in mind, making it suitable for both small teams and large-scale
+applications.
 
 ## Technologies Used
 
@@ -33,7 +36,7 @@ agricultural businesses.
 
 ## Installation
 
-To get a local copy of the project up and running, follow these steps:
+To get a local copy of the project up and running, follow these steps.
 
 ### Install Bun
 
@@ -43,8 +46,8 @@ If you don't have Bun installed, follow the instructions
 ### Clone the repository
 
 ```bash
-git clone https://github.com/agroture/panel-frontend.git
-cd panel-frontend
+git clone https://github.com/agroture/nakh.git
+cd nakh
 ```
 
 ### Install dependencies
@@ -67,158 +70,123 @@ The app will be available at `http://localhost:3000` (or your specified port).
 
 ## Scripts
 
-- **Start Development Server:**  
+* Start Development Server
   `bun run dev [port]`
 
-- **Build for Production:**  
+* Build for Production
   `bun run build`
 
-- **Check Code Formatting:**  
+* Check Code Formatting
   `bun run format:check`
 
-- **Fix Code Formatting:**  
+* Fix Code Formatting
   `bun run format:fix`
 
 ## Project Structure
 
-The project uses the **Next.js App Router** structure for the `/src` directory.
-Here’s an overview:
+The project uses the **Next.js App Router** structure under the `/src`
+directory.
 
 ```
 /
 ├── public/
-│   ├── Img/         # Images (webp, png, etc.)
+│   ├── img/          # Images (avatars, chat assets, etc.)
 │   ├── fonts/
-│   │   ├── fa/      # Persian fonts
-│   │   ├── en/      # Latin fonts
-│   │   └── mono/    # Monospaced fonts
-│   ├── logo/        # Brand logos and related assets
+│   │   ├── fa/       # Persian fonts
+│   │   ├── en/       # Latin fonts
+│   │   └── mono/     # Monospaced fonts
+│   ├── logo/         # Brand logos and icons
 │   └── svg/
-│       └── weather/ # Weather-related SVGs
-├── serviceWorker/   # Service worker config
+│       └── ui/       # UI-related SVG icons
+├── serviceWorker/    # Service worker & offline support
 ├── src/
-│   ├── app/         # App Router entrypoint (routes, layouts, etc.)
+│   ├── app/          # App Router entrypoint (routes, layouts, etc.)
 │   │   ├── (route folders)
 │   │   ├── layout.tsx
 │   │   └── page.tsx
-│   ├── components/  # Shared, reusable components
-│   ├── features/    # Feature-specific modules
-│   ├── ui/          # UI building blocks (atomic components)
-│   ├── config/      # App-wide configuration
-│   ├── hooks/       # Custom React hooks
-│   ├── lib/         # Utility functions based on external packages
-│   ├── locales/     # i18n translation files
-│   ├── shared/      # Shared types, Zod schemas, enums
-│   ├── styles/      # CSS and styling files
-│   └── utils/       # General utility functions
+│   ├── components/   # Shared, reusable components
+│   ├── features/     # Feature-based modules (chat, auth, profile, etc.)
+│   ├── ui/           # Atomic UI components
+│   ├── config/       # App-wide configuration
+│   ├── hooks/        # Global custom React hooks
+│   ├── lib/          # Utilities built on external libraries
+│   ├── locales/      # i18n translation files
+│   ├── shared/       # Shared types, Zod schemas, enums
+│   ├── styles/       # Global styles
+│   └── utils/        # General utility functions
 └── ...
 ```
 
 ## Per-Route Structure (App Router)
 
-Each route in the `src/app` directory follows a modular structure for
-maintainability and scalability.  
-**Example for `/src/app/example-route`:**
+Each route inside `src/app` follows a modular, feature-oriented structure.
+
+**Example for `/src/app/chat`:**
 
 ```
-/src/app/example-route/
+/src/app/chat/
 │
 ├── modules/
 │   ├── components/
-│   │   ├── index.tsx                # Barrel file for cleaner imports
-│   │   ├── ExampleRouteMainView.tsx # Main view component for this route
+│   │   ├── index.tsx               # Barrel file
+│   │   ├── ChatMainView.tsx        # Main chat view
 │   │   └── ...other components
 │   ├── generics/
-│   │   ├── index.ts                 # Barrel file
-│   │   ├── types.ts                 # All types shared within this route
-│   │   ├── schema.ts                # Zod schemas for API/services
-│   │   └── constants.ts             # Route-specific constants
+│   │   ├── index.ts
+│   │   ├── types.ts                # Chat-related types
+│   │   ├── schema.ts               # Zod schemas (messages, rooms, etc.)
+│   │   └── constants.ts            # Chat constants
 │   ├── services/
-│   │   ├── index.ts                 # Barrel file
-│   │   └── ...api call files
+│   │   ├── index.ts
+│   │   └── ...API / socket calls
 │   ├── utils/
-│   │   ├── index.ts                 # Barrel file
-│   │   └── ...utility functions
+│   │   ├── index.ts
+│   │   └── ...route-only helpers
 │   └── hooks/
-│       ├── index.ts                 # Barrel file
-│       └── ...custom hooks
+│       ├── index.ts
+│       └── ...chat-specific hooks
 │
-├── page.tsx                         # Route entry point
-├── layout.tsx                       # (Optional) Route-specific layout
-└── README.md                        # Route-specific documentation
+├── page.tsx                        # Route entry
+├── layout.tsx                      # (Optional) Route layout
+└── README.md                       # Route documentation
 ```
 
-**Notes:**
+Notes:
 
-- All subfolders in the `modules` folder are optional. If a route does not
-  require, for example, hooks or services, those folders can be omitted.
-- The `components` folder should contain a barrel file (`index.tsx`) and a main
-  view component named with the route prefix (e.g., `ToolsMainView.tsx`).
-- The `generics` folder holds all types, Zod schemas, and constants specific to
+* All folders inside `modules` are optional.
+* `components` must contain a barrel file and a main view component named after
   the route.
-- The `services` folder is for API calls related to the route.
-- The `utils` folder is for utility functions used only in this route.
-- The `hooks` folder is for custom React hooks used only in this route.
-- Each route should have its own `README.md` explaining the folder structure,
-  best practices, maintenance tips, feature examples, and a summary of the
-  route.
+* `generics` holds route-only types, schemas, and constants.
+* `services` handles API, WebSocket, or real-time communication logic.
+* Each route should include a `README.md` describing its structure and behavior.
 
 ## Localization
 
-This project supports localization for multiple languages using JSON files
-located in the `/messages` directory.
+Nakh supports multiple languages using JSON-based localization files located in
+the `/messages` directory.
 
 ### How It Works
 
-- The `/messages` folder contains language files, e.g.:
-  - `en.json` for English
-  - `fa.json` for Persian
+* Language files:
 
-- Each route has a top-level key in these JSON files.  
-  For example, for the `home` route:
+  * `en.json`
+  * `fa.json`
 
-  ```json
-  // en.json
-  {
-    "home": {
-      "navbar": {
-        "title": "Home",
-        "profile": "Profile"
-      },
-      "main": {
-        "welcome": "Welcome to Agroture Panel",
-        "description": "Manage your farm efficiently."
-      }
-    },
-    ...
-  }
-  ```
+* Each route has its own top-level key.
 
-- Each route key contains two main sections:
-  - `"navbar"`: All translations related to the route's navigation bar.
-  - `"main"`: All translations related to the main content of the route.
-
-### Adding or Updating Localizations
-
-1. Open the relevant language file in `/messages` (e.g., `en.json` or
-   `fa.json`).
-2. Add a new top-level key for your route if it doesn't exist.
-3. Inside your route key, add `"navbar"` and `"main"` objects with the necessary
-   translation keys and values.
-4. Keep the structure consistent across all language files.
-
-**Example for a new route called `tools`:**
+Example for the `chat` route:
 
 ```json
 // en.json
 {
-  "tools": {
+  "chat": {
     "navbar": {
-      "title": "Tools"
+      "title": "Chat",
+      "newMessage": "New Message"
     },
     "main": {
-      "header": "Manage Your Tools",
-      "addButton": "Add Tool"
+      "placeholder": "Type a message...",
+      "empty": "No messages yet"
     }
   }
 }
@@ -227,68 +195,71 @@ located in the `/messages` directory.
 ```json
 // fa.json
 {
-  "tools": {
+  "chat": {
     "navbar": {
-      "title": "ابزارها"
+      "title": "چت",
+      "newMessage": "پیام جدید"
     },
     "main": {
-      "header": "مدیریت ابزارها",
-      "addButton": "افزودن ابزار"
+      "placeholder": "پیام خود را بنویسید...",
+      "empty": "پیامی وجود ندارد"
     }
   }
 }
 ```
 
-**Best Practices:**
+Best Practices:
 
-- Always update both `en.json` and `fa.json` (or any other language files) to
-  keep translations in sync.
-- Use clear, descriptive keys for all text.
-- Keep the structure (`navbar` and `main`) consistent for every route.
+* Always update all language files together.
+* Keep `navbar` and `main` sections consistent.
+* Use descriptive and stable keys.
 
 ## Contributing
 
-Contributions are what make the open-source community such a fantastic place to
-learn, inspire, and create. Any contributions you make are greatly appreciated.
+Contributions are welcome and appreciated.
 
 ### Git Commit Conventions
 
-We use [Conventional Commits](https://www.conventionalcommits.org/) for clarity
-and consistency:
+We use **Conventional Commits**:
 
-- `feat`: New features
-- `fix`: Bug fixes
-- `patch`: Small, non-critical fixes
-- `style`: Code formatting/styling
-- `refactor`: Code restructuring without behavior change
-- `cleanup`: Remove redundant code
-- `perf`: Performance improvements
-- `dependency`: Dependency updates
-- `release`: Release tagging
-- `build`: Build process/config changes
-- `chore`: Maintenance tasks
+* `feat`: New features
+* `fix`: Bug fixes
+* `patch`: Minor fixes
+* `style`: Formatting or styling changes
+* `refactor`: Code restructuring
+* `cleanup`: Remove unused code
+* `perf`: Performance improvements
+* `dependency`: Dependency updates
+* `release`: Release tagging
+* `build`: Build or config changes
+* `chore`: Maintenance tasks
 
----
+### To Contribute
 
-### To contribute:
-
-1. Fork the project.
-2. Create your feature branch: `git checkout -b feature/AmazingFeature`
-3. **Just commit your changes:**  
-   Formatting and linting are handled automatically by
-   [Husky](https://typicode.github.io/husky/) pre-commit hooks, so you do not
-   need to run formatting or linting manually.
-4. Push to the branch: `git push origin feature/AmazingFeature`
+1. Fork the repository.
+2. Create your branch:
+   `git checkout -b feature/YourFeature`
+3. Commit your changes.
+   Formatting and linting are handled automatically by **Husky**.
+4. Push your branch:
+   `git push origin feature/YourFeature`
 5. Open a pull request.
 
 ## Pre-commit Hooks
 
-This project uses [Husky](https://typicode.github.io/husky/) to automatically
-run formatting and linting on every commit.  
-**You do not need to manually run formatting or linting scripts before
-committing.**  
-If your commit fails, please review and fix the reported issues, then recommit.
+This project uses **Husky** to automatically run formatting and linting on each
+commit.
+Manual formatting or linting is not required.
 
 ## License
 
 Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+If you want, I can also:
+
+* tighten language further (more technical, less marketing),
+* adapt it for **real-time (WebSocket) emphasis**,
+* or align it with a **monorepo / backend README** for Nakh.
+
