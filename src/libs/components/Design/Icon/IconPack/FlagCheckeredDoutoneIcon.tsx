@@ -1,0 +1,46 @@
+import type { ComponentProps } from 'react';
+
+interface Props extends ComponentProps<'svg'> {}
+
+export function FlagCheckeredDoutoneIcon(props: Props) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      {...props}
+    >
+      <g opacity="0.4">
+        <path
+          d="M18 2.78501L21 11.8869C19.1428 10.8136 17.4967 10.5946 15.9997 10.8144L12.9999 2.49413C14.2678 2.22624 17.0428 1.90937 18 2.78501Z"
+          fill="currentColor"
+        ></path>
+        <path
+          d="M8 4.57385L10.9997 12.8634C9.12961 13.8862 7.42772 14.7301 5.67181 13.9095L3 4.62522C4.04561 4.96201 6.50947 5.42325 8 4.57385Z"
+          fill="currentColor"
+        ></path>
+      </g>
+      <path
+        d="M5.67181 13.9095C10 15.9322 14 7.84169 21 11.8869L18 2.78502C13.4239 -0.299918 8.56286 6.85641 3 4.62523L8.00007 22"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      ></path>
+      <path
+        d="M19 7.00073C13.5 3.00076 9 12.0007 4.5 9.00064"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      ></path>
+      <path
+        d="M8 4.90476L10.8235 13M13.1765 3L16 10.619"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      ></path>
+    </svg>
+  );
+}

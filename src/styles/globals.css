@@ -1,0 +1,547 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-2xs: 350px;
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --radius-*: initial;
+  --radius-4xl: 1.75rem;
+  --radius-5xl: 2rem;
+  --radius-6xl: 2.25rem;
+  --radius-none: 0px;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius: 0.25rem;
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --font-main: fa-main, en-main, sans-serif;
+  --font-mono: fa-main, font-mono, en-main, sans-serif;
+  --font-mono-secondary: font-mono-secondary, en-main, sans-serif;
+
+  --color-ui-accent-blue: #1e3a8a;
+  --color-ui-accent-green: #10b981;
+  --color-ui-accent-yellow: #f59e0b;
+  --color-ui-accent-red: #ef4444;
+  --color-ui-accent-purple: #8b5cf6;
+  --color-ui-accent-orange: #f97316;
+  --color-ui-accent-pink: #ec4899;
+  --color-ui-accent-teal: #14b8a6;
+  --color-ui-accent-cyan: #06b6d4;
+
+  --color-brand-50: #f0f7e9;
+  --color-brand-100: #e6f2da;
+  --color-brand-200: #d1e7bc;
+  --color-brand-300: #bcdd9e;
+  --color-brand-400: #a7d27f;
+  --color-brand-500: #93c861;
+  --color-brand-600: #7ebd43;
+  --color-brand-700: #629434;
+  --color-brand-800: #476a25;
+  --color-brand-900: #2b4117;
+  --color-brand-950: #1d2c0f;
+
+  --color-sail-50: #f7fbfe;
+  --color-sail-100: #e3f1fd;
+  --color-sail-200: #bdddfb;
+  --color-sail-300: #88c2f8;
+  --color-sail-400: #53a7f5;
+  --color-sail-500: #1e8bf1;
+  --color-sail-600: #0c6fcb;
+  --color-sail-700: #095296;
+  --color-sail-800: #063561;
+  --color-sail-900: #03182d;
+  --color-sail-950: #010a12;
+  --color-sail-LIGHT: #e4e4e7;
+  --color-sail: #bdddfb;
+
+  --color-border: hsl(var(--border));
+  --color-warning: hsl(var(--warning));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --animate-accordion-down: accordion-down 0.2s ease-in-out;
+  --animate-accordion-up: accordion-up 0.2s ease-in-out;
+  --animate-smooth-rotate: smoothRotate 2.7s linear infinite;
+  --animate-rotate-dot: rotate 1.5s ease-in-out infinite;
+  --animate-pulse-scale: pulse-scale 1s ease-in-out infinite;
+  --animate-shake: shake 0.2s ease-out;
+  --animate-shimmer: shimmer 8s infinite;
+  --animate-stream: stream 2.6s linear infinite both;
+  --animate-fade-in: fade-in 2s ease 0s 1 normal forwards;
+  --animate-gradient: gradient 8s linear infinite;
+
+  @keyframes accordion-down {
+    from {
+      opacity: 0;
+      height: 0;
+    }
+    to {
+      opacity: 1;
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      opacity: 1;
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      opacity: 0;
+      height: 0;
+    }
+  }
+  @keyframes smoothRotate {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes rotate {
+    0% {
+      transform: rotate(0deg);
+    }
+    65%,
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pulse-scale {
+    0%,
+    80%,
+    100% {
+      transform: scaleY(0.75);
+      opacity: 0;
+    }
+    20% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+  @keyframes shake {
+    0% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(5px);
+    }
+    50% {
+      transform: translateX(-5px);
+    }
+    75% {
+      transform: translateX(5px);
+    }
+    100% {
+      transform: translateX(9);
+    }
+  }
+  @keyframes shimmer {
+    0%,
+    90%,
+    100% {
+      background-position: calc(-100% - var(--shimmer-width)) 0;
+    }
+    30%,
+    60% {
+      background-position: calc(100% + var(--shimmer-width)) 0;
+    }
+  }
+  @keyframes stream {
+    0%,
+    100% {
+      transform: translateX(0) scale(0);
+    }
+    50% {
+      transform: translateX(calc(var(--stream-size) * 0.5px)) scale(1);
+    }
+    99.999% {
+      transform: translateX(calc(var(--stream-size) * 1px)) scale(0);
+    }
+  }
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes gradient {
+    to {
+      background-position: var(--bg-size) 0;
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-2xs)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+@utility tap-highlight-transparent {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@utility customCardClipPath {
+  -webkit-clip-path: url(#cardCurve);
+  clip-path: url(#cardCurve);
+  object-fit: cover;
+}
+
+@utility customConnectionClipPath {
+  -webkit-clip-path: url(#connectionCurve);
+  clip-path: url(#connectionCurve);
+  object-fit: cover;
+}
+
+@utility embla {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 18rem;
+  max-width: 30rem;
+  margin-left: auto;
+  margin-right: auto;
+  &:before {
+    position: absolute;
+    left: 0;
+    right: 0;
+    content: '';
+    display: hidden;
+    height: calc(50% - 32px / 2);
+    z-index: 1;
+    pointer-events: none;
+  }
+  &:after {
+    position: absolute;
+    left: 0;
+    right: 0;
+    content: '';
+    display: hidden;
+    height: calc(50% - 32px / 2);
+    z-index: 1;
+    pointer-events: none;
+  }
+  &:before {
+    top: -0.5px;
+    border-bottom: 0.5px solid rgba(var(--border), 0.3);
+  }
+  &:after {
+    bottom: -0.5px;
+    border-top: 0.5px solid hsl(var(---border));
+  }
+}
+
+@utility embla__ios-picker {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  min-width: 50%;
+  justify-content: center;
+  line-height: 1;
+  font-size: 1.4rem;
+}
+
+@utility embla__ios-picker__scene {
+  min-width: 100%;
+  height: 100%;
+  /* overflow: hidden; */
+  display: flex;
+  align-items: center;
+  touch-action: pan-x;
+}
+
+@utility embla__ios-picker__viewport {
+  height: 32px;
+  width: 100%;
+  position: relative;
+  perspective: 1200px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -khtml-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@utility embla__ios-picker__viewport--perspective-left {
+  perspective-origin: calc(50% + 130px) 50%;
+  transform: translateX(27px);
+}
+
+@utility embla__ios-picker__viewport--perspective-right {
+  perspective-origin: calc(50% - 130px) 50%;
+  transform: translateX(-27px);
+}
+
+@utility embla__ios-picker__container {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@utility embla__ios-picker__slide {
+  position: absolute;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  opacity: 0;
+  @apply text-lg;
+}
+
+@utility embla__ios-picker__label {
+  font-weight: 700;
+  transform: translateX(70px);
+  pointer-events: none;
+}
+
+@layer base {
+  @font-face {
+    font-family: 'fa-main';
+    src: url('/fonts/fa/IRANYekan-VF.woff2') format('woff2');
+    unicode-range:
+      U+0600-06FF, U+2103, U+003A, U+0025, U+176, U+006C, U+0075, U+2009, U+0078;
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'en-main';
+    src: url('/fonts/en/Inter-VF.woff2') format('woff2');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'font-mono-secondary';
+    src: url('/fonts/mono/JetBrainsMono-VF.woff2') format('woff2');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'font-mono';
+    src: url('/fonts/mono/SpaceGrotesk-VF.woff2') format('woff2');
+    font-weight: 100 900;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 90 11% 94%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 45.1%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+
+    --accent: 90.98 48.03% 50.2%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --warning: 25 100% 53.1%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply tap-highlight-transparent bg-background font-main text-foreground relative touch-pan-y overscroll-none! transition-colors select-none dark:bg-slate-700;
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
+  *::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+  }
+  input::-webkit-input-placeholder {
+    line-height: normal !important;
+  }
+}
+
+@layer utilities {
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='search']::-webkit-search-decoration,
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-results-button,
+  input[type='search']::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: var(--card-foreground);
+  }
+}
+
+/* Range Slider Style */
+.pipVal {
+  @apply mx-auto flex w-full items-center justify-center text-center font-mono;
+}
+
+.rangePips .selected {
+  @apply text-brand-500! transition-colors;
+}
+
+.rangeNub {
+  @apply bg-brand-500! translate-y-1;
+}
+
+.rangeSlider {
+  @apply h-4!;
+}
+
+.rangeSlider .rangeHandle {
+  --handle-focus: #7ebd43;
+  --handle-inactive: #7ebd43;
+  --handle-border: #7ebd43;
+}
+/* Range Slider Style */
+
+/* DatePicker transition Style */
+.enter-left-enter {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+.enter-left-enter.enter-left-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition:
+    opacity 0.1s cubic-bezier(0.53, 0.13, 0.14, 0.69),
+    transform 0.2s cubic-bezier(0.53, 0.13, 0.14, 0.69);
+}
+
+.enter-left-exit {
+  transform: translateX(0);
+  opacity: 1;
+}
+.enter-left-exit.enter-left-exit-active {
+  transform: translateX(30px);
+  opacity: 0;
+  transition:
+    opacity 0.1s cubic-bezier(0.53, 0.13, 0.14, 0.69),
+    transform 0.5s cubic-bezier(0.53, 0.13, 0.14, 0.69);
+}
+
+.enter-right-enter {
+  transform: translateX(30px);
+  opacity: 0;
+}
+
+.enter-right-enter.enter-right-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition:
+    opacity 0.1s cubic-bezier(0.53, 0.13, 0.14, 0.69),
+    transform 0.2s cubic-bezier(0.53, 0.13, 0.14, 0.69);
+}
+
+.enter-right-exit {
+  transform: translateX(0);
+  opacity: 1;
+}
+.enter-right-exit.enter-right-exit-active {
+  transform: translateX(-30px);
+  opacity: 0;
+  transition:
+    opacity 0.1s cubic-bezier(0.53, 0.13, 0.14, 0.69),
+    transform 0.5s cubic-bezier(0.53, 0.13, 0.14, 0.69);
+}
+/* DatePicker transition Style */

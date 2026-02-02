@@ -1,0 +1,218 @@
+{
+  "common": {
+    "meta": {
+      "title": "AcroHub",
+      "description": "Internal messenger of AgroCulture company"
+    },
+    "iosDrawer": {
+      "confirm": "Confirm",
+      "discard": "Close"
+    },
+    "connectionStatus": {
+      "checking": "Checking...",
+      "offline": "Offline",
+      "online": "Online"
+    },
+    "loadingPage": {
+      "loading": "Loading...",
+      "error": "Loading failed"
+    },
+    "requestError": {
+      "forbidden": "Access is forbidden!",
+      "timeout": "Request failed!",
+      "network": "Network error!"
+    },
+    "interpretedCommandResponse": {
+      "disconnected": "Connection to the unit has been lost",
+      "notSend": "Command not sent; please retry",
+      "successful": "Command executed successfully",
+      "notExecuted": "Command execution was not successful",
+      "loading": "Sending..."
+    }
+  },
+
+  "settings": {
+    "navbar": {
+      "title": "Settings"
+    },
+    "main": {
+      "userStatus": {
+        "userName": "username",
+        "status": "status"
+      },
+      "user": {
+        "title": "Users",
+        "items": {
+          "create": {
+            "title": "Create New User",
+            "description": "In this section you can add a new user or change an existing user's username"
+          },
+          "edit": {
+            "title": "Edit User Name",
+            "description": "In this section you can edit a user name"
+          },
+          "delete": {
+            "title": "Delete User",
+            "description": "In this section you can delete a user"
+          }
+        }
+      },
+      "topic": {
+        "title": "Topics and Subjects",
+        "items": {
+          "create": {
+            "title": "Create New Topic",
+            "description": "In this section you can add or update a topic"
+          },
+          "edit": {
+            "title": "Edit Topic Name",
+            "description": "In this section you can edit a topic name"
+          },
+          "delete": {
+            "title": "Delete Topic",
+            "description": "In this section you can delete a topic"
+          }
+        }
+      }
+    }
+  },
+
+  "createUser": {
+    "navbar": {
+      "title": "Add User"
+    },
+    "main": {
+      "authKey": {
+        "title": "User Authentication Name",
+        "required": "Field must be provided",
+        "placeholder": "Enter the desired name...",
+        "min": "The entered name must be at least {min} characters",
+        "max": "The entered name must be at most {max} characters"
+      },
+      "name": {
+        "title": "New User Name",
+        "required": "Field must be provided",
+        "placeholder": "Enter the desired name...",
+        "min": "The entered name must be at least {min} characters",
+        "max": "The entered name must be at most {max} characters"
+      },
+      "submit": "Add User"
+    }
+  },
+
+  "editUser": {
+    "navbar": {
+      "title": "Change User Name"
+    },
+    "main": {
+      "notAvailable": "Not Available yet!",
+      "authKey": "Select the authenticated user",
+      "name": {
+        "title": "New Username",
+        "required": "Field must be provided",
+        "placeholder": "Enter the desired name...",
+        "min": "The entered name must be at least {min} characters",
+        "max": "The entered name must be at most {max} characters"
+      },
+      "submit": "Change Username"
+    }
+  },
+
+  "deleteUser": {
+    "navbar": {
+      "title": "Delete User"
+    },
+    "main": {
+      "notAvailable": "Not Available yet!",
+      "selectUser": "Select the user",
+      "shouldDeleteMessages": "Delete the user's messages",
+      "submit": "Delete User"
+    }
+  },
+
+  "createTopic": {
+    "navbar": {
+      "title": "Add Topic"
+    },
+    "main": {
+      "topicName": {
+        "title": "New Topic Name",
+        "placeholder": "Enter the desired name...",
+        "required": "Field must be provided",
+        "min": "The entered name must be at least {min} characters",
+        "max": "The entered name must be at most {max} characters"
+      },
+      "submit": "Add Topic"
+    }
+  },
+
+  "editTopic": {
+    "navbar": {
+      "title": "Change Topic Name"
+    },
+    "main": {
+      "notAvailable": "Not Available yet!",
+      "selectTopic": {
+        "title": "Select the topic",
+        "drawerTitle": "Select Topic",
+        "required": "You should select a topic"
+      },
+      "name": {
+        "title": "New Topic Name",
+        "placeholder": "Enter the desired name...",
+        "required": "Field must be provided",
+        "min": "The entered name must be at least {min} characters",
+        "max": "The entered name must be at most {max} characters"
+      },
+      "submit": "Rename Topic"
+    }
+  },
+
+  "deleteTopic": {
+    "navbar": {
+      "title": "Delete Topic"
+    },
+    "main": {
+      "selectTopic": {
+        "title": "Select the topic",
+        "drawerTitle": "Select Topic"
+      },
+      "shouldDeleteMessages": "Delete the topic's messages",
+      "submit": "Delete Topic"
+    }
+  },
+
+  "allTopic": {
+    "navbar": {
+      "title": "AgroHub"
+    },
+    "main": {
+      "sectionTitle": "Topic List",
+      "notFound": "No Topic Found!",
+      "hasNoMessage": "No message to show"
+    }
+  },
+
+  "chat": {
+    "main": {
+      "notFound": "No Message Found!",
+      "userStatusDrawer": {
+        "title": "Users Status",
+        "online": "Online",
+        "unknown": "Unknown"
+      },
+      "messageOptions": {
+        "edit": "Edit",
+        "delete": "Delete",
+        "copy": "Copy",
+        "reply": "Reply"
+      },
+      "messageField": {
+        "placeholder": "enter message...",
+        "required": "Message is required",
+        "min": "Message must be at least {min} characters!",
+        "max": "Message must be at most {max} characters!"
+      }
+    }
+  }
+}
